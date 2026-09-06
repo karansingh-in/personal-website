@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Karan.</title>
+<meta name="description" content="Karan — ML &amp; SWE. Java, Python, AI/ML.">
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0e0e0f;
+    --text: #f5f5f7;
+    --text-dim: #7d7d82;
+    --text-faint: #4a4a4d;
+    --line: #232325;
+    --wide: 1160px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { background: var(--bg); }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    min-height: 100vh;
+    position: relative;
+  }
+
+  ::selection { background: var(--text); color: var(--bg); }
+
+  a { color: inherit; text-decoration: none; }
+
+  a:focus-visible, button:focus-visible {
+    outline: 1px solid var(--text);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+
+  /* ---------- Ambient texture ---------- */
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 56px 56px;
+    opacity: 0.22;
+    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 75%);
+    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 75%);
+  }
+
+  /* ---------- Nav ---------- */
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    background: rgba(0, 0, 0, 0.75);
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav .inner {
+    max-width: var(--wide);
+    margin: 0 auto;
+    padding: 16px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  nav .word { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
+  nav ul { display: flex; gap: 28px; list-style: none; }
+  nav a { font-size: 14px; color: var(--text-dim); transition: color 0.2s ease; }
+  nav a:hover { color: var(--text); }
+
+  /* ---------- Shell ---------- */
+
+  .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 32px; }
+
+  section { padding: clamp(56px, 8vw, 108px) 0; border-top: 1px solid var(--line); }
+
+  section > h2 {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-dim);
+    margin-bottom: clamp(24px, 3vw, 36px);
+  }
+
+  /* ---------- Hero ---------- */
+
+  .hero {
+    padding: clamp(56px, 11vw, 128px) 0 clamp(48px, 7vw, 84px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 56px;
+    align-items: center;
+  }
+
+  .hero h1 {
+    font-size: clamp(46px, 6.4vw, 88px);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.02;
+    opacity: 0;
+  }
+
+  .hero p {
+    margin-top: clamp(16px, 2vw, 24px);
+    font-size: clamp(18px, 1.5vw, 22px);
+    color: var(--text-dim);
+    max-width: 42ch;
+    opacity: 0;
+  }
+
+  .hero .loc {
+    margin-top: clamp(22px, 3vw, 32px);
+    font-size: 14px;
+    color: var(--text-dim);
+    opacity: 0;
+  }
+
+  .hero .loc span {
+    display: inline-block;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--text);
+    margin-right: 8px;
+    vertical-align: middle;
+  }
+
+  .fade-in { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ---------- Terminal panel ---------- */
+
+  .term {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    overflow: hidden;
+    opacity: 0;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: clamp(12.5px, 1vw, 14.5px);
+  }
+
+  .term .bar {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    color: var(--text-faint);
+    font-size: 12px;
+  }
+
+  .term pre {
+    padding: 18px 16px 20px;
+    white-space: pre-wrap;
+    line-height: 1.7;
+    color: var(--text-dim);
+  }
+
+  .term pre .p { color: var(--text-faint); }
+  .term pre .o { color: var(--text); }
+
+  /* ---------- About ---------- */
+
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; }
+  .about p { font-size: clamp(17px, 1.2vw, 19px); color: var(--text); max-width: 58ch; }
+  .about p + p { margin-top: 16px; }
+
+  .stack { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
+  .stack span {
+    font-size: 13px;
+    color: var(--text-dim);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 6px 12px;
+    height: fit-content;
+  }
+
+  /* ---------- Principles ---------- */
+
+  .principles {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0;
+  }
+
+  .principle { padding: 4px 28px; border-left: 1px solid var(--line); }
+  .principle:first-child { border-left: none; padding-left: 0; }
+
+  .principle h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+  .principle p { font-size: 15px; color: var(--text-dim); }
+
+  /* ---------- Work ---------- */
+
+  .work-item {
+    display: block;
+    padding: clamp(20px, 2.2vw, 28px) 20px;
+    margin: 0 -20px;
+    border-radius: 12px;
+    transition: background 0.2s ease;
+  }
+
+  .work-item:hover, .work-item:focus-visible { background: var(--surface); }
+  .work-item + .work-item { margin-top: 4px; }
+
+  .work-row { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
+  .work-item h3 { font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; }
+  .work-item .tag { font-size: 13px; color: var(--text-dim); white-space: nowrap; }
+  .work-item p { margin-top: 8px; font-size: clamp(15px, 1vw, 16.5px); color: var(--text-dim); max-width: 60ch; }
+
+  /* ---------- Now ---------- */
+
+  .now-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .now p { font-size: clamp(17px, 1.2vw, 19px); color: var(--text); max-width: 52ch; }
+  .now .detail { margin-top: 12px; font-size: clamp(15px, 1vw, 16px); color: var(--text-dim); }
+
+  /* ---------- Contact ---------- */
+
+  .contact-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
+  .contact-links { display: flex; flex-direction: column; gap: 2px; }
+
+  .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    font-size: clamp(19px, 1.9vw, 25px);
+    font-weight: 500;
+    padding: 8px 0;
+    color: var(--text);
+    border-bottom: 1px solid transparent;
+    width: fit-content;
+    transition: border-color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .contact-links a:hover, .contact-links a:focus-visible { border-color: var(--text); }
+
+  footer {
+    padding: 36px 0 56px;
+    font-size: 13px;
+    color: var(--text-faint);
+    display: flex;
+    justify-content: space-between;
+  }
+
+  /* ---------- Responsive ---------- */
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 32px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .now-grid, .contact-grid { grid-template-columns: 1fr; }
+    .principles { grid-template-columns: 1fr; gap: 20px; }
+    .principle { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
+    .principle:first-child { border-top: none; padding-top: 0; }
+  }
+
+  @media (max-width: 600px) {
+    .wrap { padding: 0 20px; }
+    nav .inner { padding: 14px 20px; }
+    nav ul { gap: 18px; }
+    .work-row { flex-direction: column; gap: 2px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fade-in { animation: none; opacity: 1; }
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <nav>
+    <div class="inner">
+      <span class="word">karansingh-in</span>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <!-- <li><a href="#now">What am i upto rn?</a></li> -->
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="wrap">
+
+    <header class="hero">
+      <div>
+        <h1 class="fade-in" style="animation-delay: 0s">Karan.</h1>
+        <p class="fade-in" style="animation-delay: 0.08s">ML &amp; SWE, working through Java, Python, and AI/ML.
+            Looking for SWE/SDE role internships.
+        </p>
+        <div class="loc fade-in" style="animation-delay: 0.16s"><span></span>Mumbai, India</div>
+      </div>
+
+      <div class="term fade-in" style="animation-delay: 0.26s">
+        <div class="bar">~/Karan</div>
+        <pre><span class="p">$</span> ls projects/
+<span class="o">ngit/   IFMS/
+mine-rescue-system/</span>
+
+<span class="p">$</span> cat status.txt
+<span class="o">lang    </span> Python, Java, HTML5, CSS, Vanilla JS, SQL.
+<span class="o">technologies &amp; frameworks  </span> Pytorch, Tensorflow, Flask, Numpy, Pandas, Seaborn, Streamlit, FastAPI, Selenium, Docker, Bootstrap, git, RBAC Design, REST APIs, MySQL, PostgreSQL, SQLite, MongoDB.
+<span class="o">target  </span> AI/ML
+<span class="o">focus   </span> ML, backend, systems
+<span class="o">now     </span> working on ngit and SIH</pre>
+      </div>
+    </header>
+    <!-- <section class="principles">
+      <div class="principle">
+        <h3>Backend first</h3>
+        <p>UI is the last 10%. If the system doesn't hold up under real load, nothing on top of it matters.</p>
+      </div>
+      <div class="principle">
+        <h3>Privacy by default</h3>
+        <p>Data isn't collected just because it's easy to collect. Encryption is a default, not a feature flag.</p>
+      </div>
+      <div class="principle">
+        <h3>No bloat</h3>
+        <p>Every dependency is a liability. Fewer moving parts, understood completely, beats more moving parts.</p>
+      </div>
+    </section> -->
+
+    <section class="work" id="work">
+      <h2>Selected work</h2>
+
+      <a class="work-item" href="https://www.github.com/karansingh-in/ngit">
+        <div class="work-row">
+          <h3>ngit</h3>
+          <span class="tag">Java, Java NIO, SHA-256</span>
+        </div>
+        <h5>- re-implemented git internals in java.</h5>
+        <p>A Git-like version control system written from scratch. SHA-256 objects, staging, commits, branches, trees, and the rest of the plumbing.</p>
+      </a>
+
+      <a class="work-item" href="https://www.github.com/karansingh-in/ifms">
+        <div class="work-row">
+          <h3>IFMS</h3>
+          <span class="tag">Python, PyQt5, SQL</span>
+        </div>
+        <h5>- Enterprise level Integrated Financial Management System.</h5>
+        <p>A financial workflow system with maker-checker approval, audit logging, and database-backed state management.</p>
+      </a>
+
+      <a class="work-item" href="https://www.github.com/karansingh-in/mine-rescue-system">
+        <div class="work-row">
+          <h3>Mine Rescue system</h3>
+          <span class="tag">Python, PostgreSQL, Flask, XGBoost, Isolation Forest, Z-score, TTC</span>
+        </div>
+        <h5>- Used ML for anomaly detection and early hazard prediction.</h5>
+        <p>A mine-monitoring and rescue system built around a sensor network, telemetry, and a live dashboard.</p>
+      </a>
+    </section>
+<!-- 
+    <section class="now" id="now">
+      <h2>Now</h2>
+      <div class="now-grid">
+        <div>
+          <p>Competing in Smart India Hackathon 2026</p>
+          <p class="detail">building projects</p>
+        </div>
+        <div>
+          <p></p>
+        </div>
+      </div>
+    </section> -->
+
+    <section class="about" id="about">
+      <h2>Certifications</h2>
+      <div class="about-grid">
+        <div>
+          <p>~ Machine Learning Specialization @Stanford University / Deeplearning.AI (Andrew NG), all 3 courses.</p>
+          <p>~ Generative AI Professional @Oracle OCI.</p>
+          <p>~ AI Foundations Associate @Oracle OCI.</p>
+        </div>
+        <div class="stack">
+          <span>Python</span>
+          <span>Flask</span>
+          <span>Machine Learning</span>
+          <span>Data Science</span>
+          <span>Encryption</span>
+          <span>GenAI</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <h2>Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-links">
+          <a href="mailto:karannsinggh.work@gmail.com">Email</a>
+          <a href="https://github.com/karansingh-in" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://linkedin.com/in/karannsinggh" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span>&copy; 2026 Karan.</span>
+      <span>Mumbai, India</span>
+    </footer>
+
+  </div>
+
+</body>
+</html>
