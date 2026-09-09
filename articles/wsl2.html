@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>WSL2 Won’t Enable Virtual Machine Platform? — Karan.</title>
+
+<meta
+  name="description"
+  content="A practical WSL2 recovery procedure for Windows 11 when Virtual Machine Platform refuses to enable."
+>
+
+<style>
+  :root {
+    --bg: #000000;
+    --surface: #0e0e0f;
+    --text: #f5f5f7;
+    --text-dim: #8a8a8f;
+    --text-faint: #4a4a4d;
+    --line: #232325;
+    --wide: 820px;
+  }
+
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--bg);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family:
+      -apple-system,
+      BlinkMacSystemFont,
+      "SF Pro Text",
+      "Helvetica Neue",
+      Arial,
+      sans-serif;
+
+    font-size: 17px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--text);
+    color: var(--bg);
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  a:focus-visible {
+    outline: 1px solid var(--text);
+    outline-offset: 4px;
+  }
+
+  /* ---------- Nav ---------- */
+
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav .inner {
+    max-width: var(--wide);
+    margin: 0 auto;
+    padding: 16px 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  nav .word {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  nav .back {
+    font-size: 14px;
+    color: var(--text-dim);
+    transition: color 0.2s ease;
+  }
+
+  nav .back:hover {
+    color: var(--text);
+  }
+
+  /* ---------- Article ---------- */
+
+  main {
+    max-width: var(--wide);
+    margin: 0 auto;
+    padding: 90px 24px 120px;
+  }
+
+  .article-back {
+    display: inline-block;
+    margin-bottom: 42px;
+
+    font-size: 14px;
+    color: var(--text-dim);
+
+    transition: color 0.2s ease;
+  }
+
+  .article-back:hover {
+    color: var(--text);
+  }
+
+  .article-header {
+    padding-bottom: 48px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .meta {
+    margin-bottom: 18px;
+
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  h1 {
+    max-width: 780px;
+
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 600;
+  }
+
+  .intro {
+    max-width: 650px;
+    margin-top: 24px;
+
+    font-size: 19px;
+    line-height: 1.6;
+    color: var(--text-dim);
+  }
+
+  /* ---------- Content ---------- */
+
+  article {
+    padding-top: 48px;
+  }
+
+  article p {
+    max-width: 700px;
+    margin-bottom: 24px;
+  }
+
+  article h2 {
+    max-width: 700px;
+    margin-top: 64px;
+    margin-bottom: 20px;
+
+    font-size: 27px;
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+  }
+
+  article h3 {
+    max-width: 700px;
+    margin-top: 42px;
+    margin-bottom: 14px;
+
+    font-size: 19px;
+    line-height: 1.35;
+    font-weight: 600;
+  }
+
+  article ul {
+    max-width: 680px;
+    margin: 0 0 28px 22px;
+  }
+
+  article li {
+    margin-bottom: 6px;
+  }
+
+  article strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  /* ---------- Code ---------- */
+
+  code {
+    padding: 3px 6px;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+
+    font-family:
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Monaco,
+      Consolas,
+      monospace;
+
+    font-size: 0.88em;
+  }
+
+  pre {
+    max-width: 700px;
+    margin: 24px 0 32px;
+    padding: 18px;
+
+    overflow-x: auto;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+
+    font-family:
+      ui-monospace,
+      SFMono-Regular,
+      Menlo,
+      Monaco,
+      Consolas,
+      monospace;
+
+    font-size: 14px;
+    line-height: 1.65;
+    color: var(--text-dim);
+  }
+
+  /* ---------- Images ---------- */
+
+  figure {
+    max-width: 700px;
+    margin: 32px 0 38px;
+  }
+
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  figcaption {
+    margin-top: 10px;
+
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+
+  /* ---------- Callout ---------- */
+
+  .warning {
+    max-width: 700px;
+    margin: 28px 0 34px;
+    padding: 18px 20px;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+
+  .warning p {
+    margin: 0;
+  }
+
+  /* ---------- Footer ---------- */
+
+  footer {
+    max-width: var(--wide);
+    margin: 0 auto;
+
+    padding: 32px 24px 50px;
+
+    border-top: 1px solid var(--line);
+
+    display: flex;
+    justify-content: space-between;
+
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+
+  /* ---------- Mobile ---------- */
+
+  @media (max-width: 600px) {
+    nav .inner {
+      padding: 14px 20px;
+    }
+
+    main {
+      padding: 60px 20px 80px;
+    }
+
+    h1 {
+      font-size: 42px;
+    }
+
+    .intro {
+      font-size: 17px;
+    }
+
+    footer {
+      padding-left: 20px;
+      padding-right: 20px;
+    }
+  }
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="inner">
+    <a class="word" href="../index.html">karansingh-in</a>
+
+    <a class="back" href="../index.html#writing">
+      ← Back
+    </a>
+  </div>
+</nav>
+
+
+<main>
+
+  <a class="article-back" href="../index.html#writing">
+    ← Writing &amp; other work
+  </a>
+
+
+  <header class="article-header">
+
+    <div class="meta">
+      September 2026 · Linux / Windows · Troubleshooting
+    </div>
+
+    <h1>
+      WSL2 Won’t Enable Virtual Machine Platform on Windows 11?
+      This Fixed It for Me.
+    </h1>
+
+    <p class="intro">
+      A frustrating WSL2 installation problem where Virtual Machine
+      Platform simply wouldn't enable. This is the recovery sequence
+      that worked for me.
+    </p>
+
+  </header>
+
+
+  <article>
+
+    <p>
+      I ran into a frustrating WSL2 installation problem on Windows 11
+      where <strong>Virtual Machine Platform simply wouldn't enable</strong>.
+    </p>
+
+    <p>
+      The feature installation would get stuck, and trying to enable it
+      through PowerShell didn't help either. In some cases, the
+      installation would hang around percentages like
+      <strong>14.9% or 37.8%</strong> and stay there indefinitely.
+    </p>
+
+    <p>
+      The usual checks were already done:
+    </p>
+
+    <ul>
+      <li>Virtualization was enabled in BIOS.</li>
+      <li>Windows had been updated.</li>
+      <li>PowerShell was running as Administrator.</li>
+      <li>Restarting didn't fix it.</li>
+    </ul>
+
+    <p>
+      What eventually worked was
+      <strong>completely resetting the WSL/virtualization setup
+      and reinstalling it cleanly.</strong>
+    </p>
+
+    <p>
+      I've since used this process to help a few other people with
+      essentially the same problem, so I'm documenting it here.
+    </p>
+
+
+    <h2>Before You Start</h2>
+
+    <div class="warning">
+      <p>
+        <strong>This is a reset procedure.</strong>
+        If you already have important WSL distributions, projects,
+        databases, SSH keys, or other files inside WSL,
+        <strong>back them up first.</strong>
+      </p>
+    </div>
+
+    <p>
+      For example:
+    </p>
+
+    <pre><code>wsl --export Ubuntu ubuntu-backup.tar</code></pre>
+
+    <p>
+      If this is a fresh/broken installation with nothing important
+      inside it, continue.
+    </p>
+
+
+    <h2>The Fix</h2>
+
+
+    <h3>1. Finish Windows Update</h3>
+
+    <p>
+      Go to:
+    </p>
+
+    <p>
+      <strong>Settings → Windows Update</strong>
+    </p>
+
+    <p>
+      Install everything available and <strong>restart</strong>.
+    </p>
+
+    <p>
+      After restarting, check for updates <strong>again</strong>.
+    </p>
+
+    <p>
+      Don't skip this.
+    </p>
+
+
+    <h3>2. Disable the virtualization features</h3>
+
+    <p>
+      Open:
+    </p>
+
+    <p>
+      <strong>
+        Control Panel → Programs → Turn Windows features on or off
+      </strong>
+    </p>
+
+    <p>
+      Disable:
+    </p>
+
+    <ul>
+      <li><strong>Virtual Machine Platform</strong></li>
+      <li><strong>Hyper-V</strong>, if enabled</li>
+      <li>Any Hyper-V/hypervisor-related features you previously enabled</li>
+    </ul>
+
+    <p>
+      Apply the changes and <strong>restart</strong> if Windows asks you
+      to.
+    </p>
+
+
+    <h3>3. Remove the existing WSL installation</h3>
+
+    <p>
+      Open <strong>PowerShell as Administrator</strong>:
+    </p>
+
+    <pre><code>wsl --uninstall</code></pre>
+
+    <p>
+      Then check:
+    </p>
+
+    <pre><code>wsl -l -v</code></pre>
+
+    <p>
+      You shouldn't have an existing distro that you need to preserve.
+    </p>
+
+    <p>
+      Again:
+      <strong>don't delete a distro containing data you care about.</strong>
+    </p>
+
+
+    <h3>4. Restart Windows</h3>
+
+    <p>
+      Do a full restart.
+    </p>
+
+    <p>
+      This is important because we're changing Windows virtualization
+      components, not just installing a normal application.
+    </p>
+
+
+    <h3>5. Check BIOS virtualization</h3>
+
+    <p>
+      Open:
+    </p>
+
+    <p>
+      <strong>Task Manager → Performance → CPU</strong>
+    </p>
+
+    <p>
+      Check:
+    </p>
+
+    <p>
+      <strong>Virtualization: Enabled</strong>
+    </p>
+
+    <p>
+      If it says <strong>Disabled</strong>, enter your BIOS/UEFI and
+      enable CPU virtualization.
+    </p>
+
+    <p>
+      Depending on your hardware, it may be called:
+    </p>
+
+    <ul>
+      <li>Intel Virtualization Technology / VT-x</li>
+      <li>AMD-V</li>
+      <li>SVM Mode</li>
+    </ul>
+
+
+    <h3>6. Check Windows Update again</h3>
+
+    <p>
+      Go back to:
+    </p>
+
+    <p>
+      <strong>Settings → Windows Update</strong>
+    </p>
+
+    <p>
+      Check again and install anything pending.
+    </p>
+
+    <p>
+      Restart if required.
+    </p>
+
+
+    <h3>7. Enable WSL</h3>
+
+    <p>
+      Go back to:
+    </p>
+
+    <p>
+      <strong>Turn Windows features on or off</strong>
+    </p>
+
+    <p>
+      Enable:
+    </p>
+
+    <p>
+      <strong>Windows Subsystem for Linux</strong>
+    </p>
+
+    <p>
+      Apply the change and restart if prompted.
+    </p>
+
+
+    <h3>8. Enable Virtual Machine Platform</h3>
+
+    <p>
+      Go back to the same menu and enable:
+    </p>
+
+    <p>
+      <strong>Virtual Machine Platform</strong>
+    </p>
+
+    <p>
+      You can also do it from an elevated PowerShell:
+    </p>
+
+    <pre><code>dism.exe /online /enable-feature /featurename:VirtualMachinePlatform /all /norestart</code></pre>
+
+    <p>
+      Then <strong>restart Windows</strong>.
+    </p>
+
+
+    <h3>9. Install WSL again</h3>
+
+    <p>
+      Open <strong>PowerShell as Administrator</strong>:
+    </p>
+
+    <pre><code>wsl --install</code></pre>
+
+    <p>
+      Ubuntu should be installed by default.
+    </p>
+
+    <p>
+      If you want to see the available distributions:
+    </p>
+
+    <pre><code>wsl --list --online</code></pre>
+
+
+    <h3>10. Verify WSL2</h3>
+
+    <p>
+      Finally:
+    </p>
+
+    <pre><code>wsl -l -v</code></pre>
+
+    <p>
+      You should see something like:
+    </p>
+
+    <pre><code>  NAME      STATE           VERSION
+* Ubuntu    Running         2</code></pre>
+
+    <p>
+      The important part is:
+    </p>
+
+    <pre><code>VERSION
+2</code></pre>
+
+    <p>
+      That's it.
+    </p>
+
+
+    <h2>Why This Worked</h2>
+
+    <p>
+      I don't think there was a single magic command here.
+    </p>
+
+    <p>
+      The useful part was
+      <strong>resetting the Windows virtualization/WSL state instead of
+      repeatedly trying to enable Virtual Machine Platform on top of the
+      broken configuration.</strong>
+    </p>
+
+    <p>
+      The sequence is essentially:
+    </p>
+
+    <pre><code>Windows Update
+      ↓
+Disable virtualization features
+      ↓
+Remove WSL
+      ↓
+Reboot
+      ↓
+Verify BIOS virtualization
+      ↓
+Update Windows again
+      ↓
+Enable WSL
+      ↓
+Enable Virtual Machine Platform
+      ↓
+Reboot
+      ↓
+wsl --install</code></pre>
+
+    <p>
+      This isn't an official Microsoft "fix" for every WSL2 installation
+      problem. It's the recovery sequence that worked for me when the
+      normal installation path was stuck.
+    </p>
+
+    <p>
+      If you're seeing the same
+      <strong>Virtual Machine Platform hanging at a percentage and never
+      completing</strong>, this is what I'd try after the normal
+      troubleshooting steps fail.
+    </p>
+
+
+    <h2>One Last Thing</h2>
+
+    <p>
+      If you're reading this because you've been staring at
+      <strong>37.8% for three hours</strong>, you're probably not alone.
+    </p>
+
+    <p>
+      I originally solved this for myself and later found several people
+      dealing with almost the exact same issue.
+    </p>
+
+    <p>
+      A single screenshot and a few steps were enough to get some of them
+      running again.
+    </p>
+
+    <p>
+      So I figured I'd finally write the solution down properly.
+    </p>
+
+    <p>
+      <strong>Hope it saves you the headache.</strong>
+    </p>
+
+  </article>
+
+</main>
+
+
+<footer>
+  <span>&copy; 2026 Karan.</span>
+  <span>Mumbai, India</span>
+</footer>
+
+</body>
+</html>

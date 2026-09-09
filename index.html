@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Karan.</title>
 <meta name="description" content="Karan — ML &amp; SWE. Java, Python, AI/ML.">
+
 <style>
   :root {
     --bg: #000000;
@@ -23,7 +24,8 @@
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+                 "Helvetica Neue", Arial, sans-serif;
     font-size: 17px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
@@ -32,11 +34,18 @@
     position: relative;
   }
 
-  ::selection { background: var(--text); color: var(--bg); }
+  ::selection {
+    background: var(--text);
+    color: var(--bg);
+  }
 
-  a { color: inherit; text-decoration: none; }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-  a:focus-visible, button:focus-visible {
+  a:focus-visible,
+  button:focus-visible {
     outline: 1px solid var(--text);
     outline-offset: 4px;
     border-radius: 2px;
@@ -54,8 +63,10 @@
       linear-gradient(90deg, var(--line) 1px, transparent 1px);
     background-size: 56px 56px;
     opacity: 0.22;
-    -webkit-mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 75%);
-    mask-image: radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 75%);
+    -webkit-mask-image:
+      radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 75%);
+    mask-image:
+      radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 75%);
   }
 
   /* ---------- Nav ---------- */
@@ -79,16 +90,40 @@
     justify-content: space-between;
   }
 
-  nav .word { font-size: 15px; font-weight: 600; letter-spacing: -0.01em; }
-  nav ul { display: flex; gap: 28px; list-style: none; }
-  nav a { font-size: 14px; color: var(--text-dim); transition: color 0.2s ease; }
-  nav a:hover { color: var(--text); }
+  nav .word {
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  nav ul {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  nav a {
+    font-size: 14px;
+    color: var(--text-dim);
+    transition: color 0.2s ease;
+  }
+
+  nav a:hover {
+    color: var(--text);
+  }
 
   /* ---------- Shell ---------- */
 
-  .wrap { max-width: var(--wide); margin: 0 auto; padding: 0 32px; }
+  .wrap {
+    max-width: var(--wide);
+    margin: 0 auto;
+    padding: 0 32px;
+  }
 
-  section { padding: clamp(56px, 8vw, 108px) 0; border-top: 1px solid var(--line); }
+  section {
+    padding: clamp(56px, 8vw, 108px) 0;
+    border-top: 1px solid var(--line);
+  }
 
   section > h2 {
     font-size: 13px;
@@ -132,21 +167,31 @@
 
   .hero .loc span {
     display: inline-block;
-    width: 6px; height: 6px;
+    width: 6px;
+    height: 6px;
     border-radius: 50%;
     background: var(--text);
     margin-right: 8px;
     vertical-align: middle;
   }
 
-  .fade-in { animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
+  .fade-in {
+    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
-  /* ---------- Terminal panel ---------- */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ---------- Terminal ---------- */
 
   .term {
     background: var(--surface);
@@ -175,13 +220,31 @@
   .term pre .p { color: var(--text-faint); }
   .term pre .o { color: var(--text); }
 
-  /* ---------- About ---------- */
+  /* ---------- About / Certifications ---------- */
 
-  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 56px; }
-  .about p { font-size: clamp(17px, 1.2vw, 19px); color: var(--text); max-width: 58ch; }
-  .about p + p { margin-top: 16px; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+  }
 
-  .stack { display: flex; flex-wrap: wrap; align-content: flex-start; gap: 8px; }
+  .about p {
+    font-size: clamp(17px, 1.2vw, 19px);
+    color: var(--text);
+    max-width: 58ch;
+  }
+
+  .about p + p {
+    margin-top: 16px;
+  }
+
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    align-content: flex-start;
+    gap: 8px;
+  }
+
   .stack span {
     font-size: 13px;
     color: var(--text-dim);
@@ -190,20 +253,6 @@
     padding: 6px 12px;
     height: fit-content;
   }
-
-  /* ---------- Principles ---------- */
-
-  .principles {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0;
-  }
-
-  .principle { padding: 4px 28px; border-left: 1px solid var(--line); }
-  .principle:first-child { border-left: none; padding-left: 0; }
-
-  .principle h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
-  .principle p { font-size: 15px; color: var(--text-dim); }
 
   /* ---------- Work ---------- */
 
@@ -215,24 +264,105 @@
     transition: background 0.2s ease;
   }
 
-  .work-item:hover, .work-item:focus-visible { background: var(--surface); }
-  .work-item + .work-item { margin-top: 4px; }
+  .work-item:hover,
+  .work-item:focus-visible {
+    background: var(--surface);
+  }
 
-  .work-row { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; }
-  .work-item h3 { font-size: clamp(19px, 1.6vw, 24px); font-weight: 600; }
-  .work-item .tag { font-size: 13px; color: var(--text-dim); white-space: nowrap; }
-  .work-item p { margin-top: 8px; font-size: clamp(15px, 1vw, 16.5px); color: var(--text-dim); max-width: 60ch; }
+  .work-item + .work-item {
+    margin-top: 4px;
+  }
 
-  /* ---------- Now ---------- */
+  .work-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+  }
 
-  .now-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
-  .now p { font-size: clamp(17px, 1.2vw, 19px); color: var(--text); max-width: 52ch; }
-  .now .detail { margin-top: 12px; font-size: clamp(15px, 1vw, 16px); color: var(--text-dim); }
+  .work-item h3 {
+    font-size: clamp(19px, 1.6vw, 24px);
+    font-weight: 600;
+  }
+
+  .work-item .tag {
+    font-size: 13px;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  .work-item h5 {
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--text-faint);
+  }
+
+  .work-item p {
+    margin-top: 8px;
+    font-size: clamp(15px, 1vw, 16.5px);
+    color: var(--text-dim);
+    max-width: 60ch;
+  }
+
+  /* ---------- Writing ---------- */
+
+  .article-item {
+    display: block;
+    padding: clamp(20px, 2.2vw, 28px) 20px;
+    margin: 0 -20px;
+    border-radius: 12px;
+    transition: background 0.2s ease;
+  }
+
+  .article-item:hover,
+  .article-item:focus-visible {
+    background: var(--surface);
+  }
+
+  .article-item + .article-item {
+    margin-top: 4px;
+  }
+
+  .article-row {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .article-item h3 {
+    font-size: clamp(19px, 1.6vw, 24px);
+    font-weight: 600;
+  }
+
+  .article-meta {
+    font-size: 13px;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  .article-item p {
+    margin-top: 8px;
+    font-size: clamp(15px, 1vw, 16.5px);
+    color: var(--text-dim);
+    max-width: 60ch;
+  }
 
   /* ---------- Contact ---------- */
 
-  .contact-grid { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end; }
-  .contact-links { display: flex; flex-direction: column; gap: 2px; }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 40px;
+    align-items: end;
+  }
+
+  .contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
 
   .contact-links a {
     display: inline-flex;
@@ -246,7 +376,12 @@
     transition: border-color 0.2s ease, opacity 0.2s ease;
   }
 
-  .contact-links a:hover, .contact-links a:focus-visible { border-color: var(--text); }
+  .contact-links a:hover,
+  .contact-links a:focus-visible {
+    border-color: var(--text);
+  }
+
+  /* ---------- Footer ---------- */
 
   footer {
     padding: 36px 0 56px;
@@ -259,27 +394,53 @@
   /* ---------- Responsive ---------- */
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; gap: 32px; }
-    .about-grid { grid-template-columns: 1fr; }
-    .now-grid, .contact-grid { grid-template-columns: 1fr; }
-    .principles { grid-template-columns: 1fr; gap: 20px; }
-    .principle { border-left: none; padding-left: 0; border-top: 1px solid var(--line); padding-top: 20px; }
-    .principle:first-child { border-top: none; padding-top: 0; }
+    .hero {
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    .about-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 600px) {
-    .wrap { padding: 0 20px; }
-    nav .inner { padding: 14px 20px; }
-    nav ul { gap: 18px; }
-    .work-row { flex-direction: column; gap: 2px; }
+    .wrap {
+      padding: 0 20px;
+    }
+
+    nav .inner {
+      padding: 14px 20px;
+    }
+
+    nav ul {
+      gap: 18px;
+    }
+
+    .work-row,
+    .article-row {
+      flex-direction: column;
+      gap: 2px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .fade-in { animation: none; opacity: 1; }
-    * { transition: none !important; }
+    .fade-in {
+      animation: none;
+      opacity: 1;
+    }
+
+    * {
+      transition: none !important;
+    }
   }
 </style>
 </head>
+
 <body>
 
   <div class="grain" aria-hidden="true"></div>
@@ -287,10 +448,11 @@
   <nav>
     <div class="inner">
       <span class="word">karansingh-in</span>
+
       <ul>
         <li><a href="#about">About</a></li>
         <li><a href="#work">Work</a></li>
-        <!-- <li><a href="#now">What am i upto rn?</a></li> -->
+        <li><a href="#writing">Writing</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
     </div>
@@ -298,17 +460,27 @@
 
   <div class="wrap">
 
+    <!-- ---------- Hero ---------- -->
+
     <header class="hero">
       <div>
-        <h1 class="fade-in" style="animation-delay: 0s">Karan.</h1>
-        <p class="fade-in" style="animation-delay: 0.08s">ML &amp; SWE, working through Java, Python, and AI/ML.
-            Looking for SWE/SDE role internships.
+        <h1 class="fade-in" style="animation-delay: 0s">
+          Karan.
+        </h1>
+
+        <p class="fade-in" style="animation-delay: 0.08s">
+          ML &amp; SWE, working through Java, Python, and AI/ML.
+          Looking for SWE/SDE role internships.
         </p>
-        <div class="loc fade-in" style="animation-delay: 0.16s"><span></span>Mumbai, India</div>
+
+        <div class="loc fade-in" style="animation-delay: 0.16s">
+          <span></span>Mumbai, India
+        </div>
       </div>
 
       <div class="term fade-in" style="animation-delay: 0.26s">
         <div class="bar">~/Karan</div>
+
         <pre><span class="p">$</span> ls projects/
 <span class="o">ngit/   IFMS/
 mine-rescue-system/</span>
@@ -321,20 +493,9 @@ mine-rescue-system/</span>
 <span class="o">now     </span> working on ngit and SIH</pre>
       </div>
     </header>
-    <!-- <section class="principles">
-      <div class="principle">
-        <h3>Backend first</h3>
-        <p>UI is the last 10%. If the system doesn't hold up under real load, nothing on top of it matters.</p>
-      </div>
-      <div class="principle">
-        <h3>Privacy by default</h3>
-        <p>Data isn't collected just because it's easy to collect. Encryption is a default, not a feature flag.</p>
-      </div>
-      <div class="principle">
-        <h3>No bloat</h3>
-        <p>Every dependency is a liability. Fewer moving parts, understood completely, beats more moving parts.</p>
-      </div>
-    </section> -->
+
+
+    <!-- ---------- Selected Work ---------- -->
 
     <section class="work" id="work">
       <h2>Selected work</h2>
@@ -344,8 +505,14 @@ mine-rescue-system/</span>
           <h3>ngit</h3>
           <span class="tag">Java, Java NIO, SHA-256</span>
         </div>
+
         <h5>- re-implemented git internals in java.</h5>
-        <p>A Git-like version control system written from scratch. SHA-256 objects, staging, commits, branches, trees, and the rest of the plumbing.</p>
+
+        <p>
+          A Git-like version control system written from scratch.
+          SHA-256 objects, staging, commits, branches, trees, and the rest
+          of the plumbing.
+        </p>
       </a>
 
       <a class="work-item" href="https://www.github.com/karansingh-in/ifms">
@@ -353,8 +520,13 @@ mine-rescue-system/</span>
           <h3>IFMS</h3>
           <span class="tag">Python, PyQt5, SQL</span>
         </div>
+
         <h5>- Enterprise level Integrated Financial Management System.</h5>
-        <p>A financial workflow system with maker-checker approval, audit logging, and database-backed state management.</p>
+
+        <p>
+          A financial workflow system with maker-checker approval,
+          audit logging, and database-backed state management.
+        </p>
       </a>
 
       <a class="work-item" href="https://www.github.com/karansingh-in/mine-rescue-system">
@@ -362,32 +534,71 @@ mine-rescue-system/</span>
           <h3>Mine Rescue system</h3>
           <span class="tag">Python, PostgreSQL, Flask, XGBoost, Isolation Forest, Z-score, TTC</span>
         </div>
+
         <h5>- Used ML for anomaly detection and early hazard prediction.</h5>
-        <p>A mine-monitoring and rescue system built around a sensor network, telemetry, and a live dashboard.</p>
+
+        <p>
+          A mine-monitoring and rescue system built around a sensor network,
+          telemetry, and a live dashboard.
+        </p>
       </a>
     </section>
-<!-- 
-    <section class="now" id="now">
-      <h2>Now</h2>
-      <div class="now-grid">
-        <div>
-          <p>Competing in Smart India Hackathon 2026</p>
-          <p class="detail">building projects</p>
+
+
+    <!-- ---------- Writing ---------- -->
+
+    <section class="writing" id="writing">
+      <h2>Writing &amp; other work</h2>
+
+      <a class="article-item" href="articles/wsl2.html">
+        <div class="article-row">
+          <h3>WSL2 Won't Start? Here's What Fixed It</h3>
+          <span class="article-meta">Sep 2026 · Linux / Windows</span>
         </div>
-        <div>
-          <p></p>
+
+        <p>
+          A short, practical fix for a WSL2 startup issue.
+        </p>
+      </a>
+
+      <!-- Add future articles here.
+
+      <a class="article-item" href="articles/ngit.html">
+        <div class="article-row">
+          <h3>Building ngit — Git from Scratch in Java</h3>
+          <span class="article-meta">Sep 2026 · Java / Systems</span>
         </div>
-      </div>
-    </section> -->
+
+        <p>
+          What I learned building a Git-like version control system from scratch.
+        </p>
+      </a>
+
+      -->
+    </section>
+
+
+    <!-- ---------- Certifications ---------- -->
 
     <section class="about" id="about">
       <h2>Certifications</h2>
+
       <div class="about-grid">
         <div>
-          <p>~ Machine Learning Specialization @Stanford University / Deeplearning.AI (Andrew NG), all 3 courses.</p>
-          <p>~ Generative AI Professional @Oracle OCI.</p>
-          <p>~ AI Foundations Associate @Oracle OCI.</p>
+          <p>
+            ~ Machine Learning Specialization @ Stanford University /
+            DeepLearning.AI (Andrew Ng), all 3 courses.
+          </p>
+
+          <p>
+            ~ Generative AI Professional @ Oracle OCI.
+          </p>
+
+          <p>
+            ~ AI Foundations Associate @ Oracle OCI.
+          </p>
         </div>
+
         <div class="stack">
           <span>Python</span>
           <span>Flask</span>
@@ -399,16 +610,33 @@ mine-rescue-system/</span>
       </div>
     </section>
 
+
+    <!-- ---------- Contact ---------- -->
+
     <section class="contact" id="contact">
       <h2>Contact</h2>
+
       <div class="contact-grid">
         <div class="contact-links">
           <a href="mailto:karannsinggh.work@gmail.com">Email</a>
-          <a href="https://github.com/karansingh-in" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://linkedin.com/in/karannsinggh" target="_blank" rel="noopener">LinkedIn</a>
+
+          <a href="https://github.com/karansingh-in"
+             target="_blank"
+             rel="noopener">
+            GitHub
+          </a>
+
+          <a href="https://linkedin.com/in/karansinggh"
+             target="_blank"
+             rel="noopener">
+            LinkedIn
+          </a>
         </div>
       </div>
     </section>
+
+
+    <!-- ---------- Footer ---------- -->
 
     <footer>
       <span>&copy; 2026 Karan.</span>
