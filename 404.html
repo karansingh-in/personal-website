@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>404 — Page Not Found | Karan Singh</title>
+<meta name="description" content="404 - The requested page could not be found. Return to Karan Singh's portfolio.">
+<meta name="robots" content="noindex, follow">
+
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#09090b">
+
+<style>
+  :root {
+    --bg: #09090b;
+    --surface: #111114;
+    --surface-card: #141418;
+    --surface-hover: #1a1a21;
+    --border: #222227;
+    --border-hover: #363640;
+    --text: #f4f4f6;
+    --text-dim: #92929e;
+    --text-faint: #565660;
+    --accent: #3b82f6;
+    --red: #ef4444;
+    --wide: 740px;
+    --radius: 12px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { background: var(--bg); }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "SF Pro Text",
+                 "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 32px 20px;
+    position: relative;
+  }
+
+  .grain {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 75% 55% at 50% 30%, #000 20%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 30%, #000 20%, transparent 85%);
+  }
+
+  .box {
+    max-width: var(--wide);
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(32px, 5vw, 56px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+    text-align: center;
+  }
+
+  .code-badge {
+    display: inline-block;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--red);
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.22);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+  }
+
+  h1 {
+    font-size: clamp(32px, 4.5vw, 48px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin-bottom: 12px;
+  }
+
+  p.desc {
+    font-size: clamp(16px, 1.3vw, 18px);
+    color: var(--text-dim);
+    max-width: 48ch;
+    margin: 0 auto 32px;
+  }
+
+  .term {
+    background: #0b0b0e;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 13px;
+    text-align: left;
+    color: var(--text-dim);
+    margin: 0 auto 32px;
+    max-width: 480px;
+  }
+
+  .term span.p { color: #6b6b78; }
+  .term span.err { color: #f87171; }
+
+  .nav-group {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    border: 1px solid var(--text);
+  }
+
+  .btn-primary:hover {
+    background: #e1e1e6;
+    border-color: #e1e1e6;
+  }
+
+  .btn-secondary {
+    background: var(--surface-card);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
+  }
+
+  footer {
+    margin-top: 32px;
+    font-size: 13px;
+    color: var(--text-faint);
+  }
+</style>
+</head>
+<body>
+
+  <div class="grain" aria-hidden="true"></div>
+
+  <div class="box">
+    <div class="code-badge">HTTP 404 · Object Not Found</div>
+    <h1>Lost in the Working Tree</h1>
+    <p class="desc">
+      The file or branch you're trying to view doesn't exist or was relocated.
+    </p>
+
+    <div class="term">
+      <span class="p">$</span> git checkout HEAD<br>
+      <span class="err">fatal: pathspec did not match any files known to git</span>
+    </div>
+
+    <div class="nav-group">
+      <a class="btn btn-primary" href="./index.html">
+        ← Return to Home
+      </a>
+      <a class="btn btn-secondary" href="./index.html#work">
+        Selected Work
+      </a>
+      <a class="btn btn-secondary" href="./index.html#certificates">
+        Certifications
+      </a>
+      <a class="btn btn-secondary" href="./index.html#writing">
+        Technical Writing
+      </a>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 Karan Singh · <a href="./index.html" style="color: inherit; text-decoration: underline;">karansingh-in</a>
+  </footer>
+
+</body>
+</html>

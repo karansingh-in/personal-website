@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Crawlers
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+# Disallow nothing
+Disallow:
+
+Sitemap: https://karansingh-in.github.io/personal-website/sitemap.xml
