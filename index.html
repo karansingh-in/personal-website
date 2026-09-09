@@ -3,30 +3,43 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Karan.</title>
-<meta name="description" content="Karan — ML &amp; SWE. Java, Python, AI/ML.">
+<title>Karan — ML &amp; SWE Portfolio</title>
+<meta name="description" content="Karan Singh — Software Engineer &amp; ML Developer. Systems, Java, Python, AI/ML. Looking for SWE/SDE internships.">
 
 <style>
   :root {
-    --bg: #000000;
-    --surface: #0e0e0f;
-    --text: #f5f5f7;
-    --text-dim: #7d7d82;
-    --text-faint: #4a4a4d;
-    --line: #232325;
-    --wide: 1160px;
+    --bg: #09090b;
+    --surface: #111114;
+    --surface-card: #141418;
+    --surface-hover: #1a1a21;
+    --border: #222227;
+    --border-hover: #363640;
+    --border-focus: #4f4f5c;
+    --text: #f4f4f6;
+    --text-dim: #92929e;
+    --text-faint: #565660;
+    --accent: #3b82f6;
+    --accent-glow: rgba(59, 130, 246, 0.15);
+    --green: #10b981;
+    --green-glow: rgba(16, 185, 129, 0.25);
+    --wide: 1140px;
+    --radius: 12px;
+    --radius-sm: 8px;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  html { background: var(--bg); }
+  html {
+    background: var(--bg);
+    scroll-behavior: smooth;
+  }
 
   body {
     background: var(--bg);
     color: var(--text);
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text",
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "SF Pro Text",
                  "Helvetica Neue", Arial, sans-serif;
-    font-size: 17px;
+    font-size: 16px;
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
@@ -35,8 +48,8 @@
   }
 
   ::selection {
-    background: var(--text);
-    color: var(--bg);
+    background: #2a2a35;
+    color: #fff;
   }
 
   a {
@@ -46,12 +59,12 @@
 
   a:focus-visible,
   button:focus-visible {
-    outline: 1px solid var(--text);
-    outline-offset: 4px;
-    border-radius: 2px;
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 4px;
   }
 
-  /* ---------- Ambient texture ---------- */
+  /* ---------- Subtle Ambient Grid ---------- */
 
   .grain {
     position: fixed;
@@ -59,26 +72,23 @@
     z-index: -1;
     pointer-events: none;
     background-image:
-      linear-gradient(var(--line) 1px, transparent 1px),
-      linear-gradient(90deg, var(--line) 1px, transparent 1px);
-    background-size: 56px 56px;
-    opacity: 0.22;
-    -webkit-mask-image:
-      radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 75%);
-    mask-image:
-      radial-gradient(ellipse 90% 70% at 50% 0%, #000 0%, transparent 75%);
+      linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 44px 44px;
+    mask-image: radial-gradient(ellipse 75% 55% at 50% 12%, #000 20%, transparent 85%);
+    -webkit-mask-image: radial-gradient(ellipse 75% 55% at 50% 12%, #000 20%, transparent 85%);
   }
 
-  /* ---------- Nav ---------- */
+  /* ---------- Navigation ---------- */
 
   nav {
     position: sticky;
     top: 0;
-    z-index: 10;
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
-    background: rgba(0, 0, 0, 0.75);
-    border-bottom: 1px solid var(--line);
+    z-index: 100;
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    background: rgba(9, 9, 11, 0.78);
+    border-bottom: 1px solid var(--border);
   }
 
   nav .inner {
@@ -91,28 +101,44 @@
   }
 
   nav .word {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
     font-size: 15px;
     font-weight: 600;
     letter-spacing: -0.01em;
+    color: var(--text);
+  }
+
+  nav .word span.badge-term {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-faint);
+    background: var(--surface-card);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 6px;
   }
 
   nav ul {
     display: flex;
-    gap: 28px;
+    gap: 24px;
     list-style: none;
   }
 
-  nav a {
+  nav a.nav-link {
     font-size: 14px;
+    font-weight: 500;
     color: var(--text-dim);
-    transition: color 0.2s ease;
+    transition: color 0.18s ease;
   }
 
-  nav a:hover {
+  nav a.nav-link:hover {
     color: var(--text);
   }
 
-  /* ---------- Shell ---------- */
+  /* ---------- Page Container ---------- */
 
   .wrap {
     max-width: var(--wide);
@@ -121,319 +147,804 @@
   }
 
   section {
-    padding: clamp(56px, 8vw, 108px) 0;
-    border-top: 1px solid var(--line);
+    padding: clamp(60px, 7.5vw, 96px) 0;
+    border-top: 1px solid var(--border);
   }
 
-  section > h2 {
-    font-size: 13px;
+  .section-header {
+    margin-bottom: clamp(28px, 3.5vw, 40px);
+  }
+
+  .section-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
     font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
     color: var(--text-dim);
-    margin-bottom: clamp(24px, 3vw, 36px);
+    margin-bottom: 8px;
+  }
+
+  .section-tag::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--text-faint);
+  }
+
+  .section-title {
+    font-size: clamp(24px, 2.5vw, 32px);
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    color: var(--text);
+  }
+
+  .section-desc {
+    margin-top: 6px;
+    font-size: 15px;
+    color: var(--text-dim);
+    max-width: 65ch;
   }
 
   /* ---------- Hero ---------- */
 
   .hero {
-    padding: clamp(56px, 11vw, 128px) 0 clamp(48px, 7vw, 84px);
+    padding: clamp(64px, 10vw, 110px) 0 clamp(54px, 7vw, 84px);
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 56px;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 48px;
     align-items: center;
   }
 
+  .status-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #c9ccd6;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.22);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 20px;
+    width: fit-content;
+  }
+
+  .status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green-glow);
+  }
+
   .hero h1 {
-    font-size: clamp(46px, 6.4vw, 88px);
-    font-weight: 600;
-    letter-spacing: -0.03em;
-    line-height: 1.02;
-    opacity: 0;
+    font-size: clamp(44px, 5.5vw, 76px);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.05;
   }
 
-  .hero p {
-    margin-top: clamp(16px, 2vw, 24px);
-    font-size: clamp(18px, 1.5vw, 22px);
+  .hero p.lead {
+    margin-top: 18px;
+    font-size: clamp(17px, 1.4vw, 20px);
     color: var(--text-dim);
-    max-width: 42ch;
-    opacity: 0;
+    max-width: 44ch;
+    line-height: 1.55;
   }
 
-  .hero .loc {
-    margin-top: clamp(22px, 3vw, 32px);
+  .hero-meta {
+    margin-top: 26px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px;
     font-size: 14px;
     color: var(--text-dim);
-    opacity: 0;
   }
 
-  .hero .loc span {
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    border-radius: 50%;
-    background: var(--text);
-    margin-right: 8px;
-    vertical-align: middle;
+  .hero-meta .loc {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
   }
+
+  .hero-meta .loc svg {
+    color: var(--text-faint);
+  }
+
+  .hero-actions {
+    margin-top: 32px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  }
+
+  .btn-primary {
+    background: var(--text);
+    color: var(--bg);
+    border: 1px solid var(--text);
+  }
+
+  .btn-primary:hover {
+    background: #e1e1e6;
+    border-color: #e1e1e6;
+  }
+
+  .btn-secondary {
+    background: var(--surface-card);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+
+  .btn-secondary:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
+  }
+
+  /* Hero Terminal */
+
+  .term {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    font-family: ui-monospace, "SF Mono", "Fira Code", Menlo, monospace;
+    font-size: clamp(12px, 0.92vw, 13.5px);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  }
+
+  .term .bar {
+    padding: 11px 16px;
+    background: #0d0d10;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .term-dots {
+    display: flex;
+    gap: 6px;
+  }
+
+  .term-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+  }
+
+  .dot-red { background: #e05555; }
+  .dot-yellow { background: #e0af55; }
+  .dot-green { background: #55b870; }
+
+  .term .bar-title {
+    font-size: 11.5px;
+    color: var(--text-faint);
+  }
+
+  .term pre {
+    padding: 18px 20px 22px;
+    white-space: pre-wrap;
+    line-height: 1.65;
+    color: var(--text-dim);
+    max-height: 420px;
+    overflow-y: auto;
+  }
+
+  .term pre .p { color: #6b6b78; }
+  .term pre .cmd { color: #e2e2ea; font-weight: 600; }
+  .term pre .k { color: #888896; }
+  .term pre .v { color: #c4c4ce; }
+  .term pre .hl { color: #60a5fa; }
+  .term pre .tag-green { color: #34d399; }
+
+  /* Entry load animation (fast, single run, no loops) */
 
   .fade-in {
-    animation: fadeUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: simpleFade 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
   }
 
-  @keyframes fadeUp {
+  @keyframes simpleFade {
     from {
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(8px);
     }
-
     to {
       opacity: 1;
       transform: translateY(0);
     }
   }
 
-  /* ---------- Terminal ---------- */
+  /* ---------- Selected Work ---------- */
 
-  .term {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 10px;
-    overflow: hidden;
-    opacity: 0;
-    font-family: ui-monospace, "SF Mono", Menlo, monospace;
-    font-size: clamp(12.5px, 1vw, 14.5px);
-  }
-
-  .term .bar {
-    padding: 10px 16px;
-    border-bottom: 1px solid var(--line);
-    color: var(--text-faint);
-    font-size: 12px;
-  }
-
-  .term pre {
-    padding: 18px 16px 20px;
-    white-space: pre-wrap;
-    line-height: 1.7;
-    color: var(--text-dim);
-  }
-
-  .term pre .p { color: var(--text-faint); }
-  .term pre .o { color: var(--text); }
-
-  /* ---------- About / Certifications ---------- */
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 56px;
-  }
-
-  .about p {
-    font-size: clamp(17px, 1.2vw, 19px);
-    color: var(--text);
-    max-width: 58ch;
-  }
-
-  .about p + p {
-    margin-top: 16px;
-  }
-
-  .stack {
+  .work-list {
     display: flex;
-    flex-wrap: wrap;
-    align-content: flex-start;
-    gap: 8px;
+    flex-direction: column;
+    gap: 16px;
   }
 
-  .stack span {
-    font-size: 13px;
-    color: var(--text-dim);
-    border: 1px solid var(--line);
-    border-radius: 6px;
-    padding: 6px 12px;
-    height: fit-content;
-  }
-
-  /* ---------- Work ---------- */
-
-  .work-item {
-    display: block;
-    padding: clamp(20px, 2.2vw, 28px) 20px;
-    margin: 0 -20px;
-    border-radius: 12px;
-    transition: background 0.2s ease;
-  }
-
-  .work-item:hover,
-  .work-item:focus-visible {
+  .work-card {
     background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(22px, 2.4vw, 30px);
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    display: block;
   }
 
-  .work-item + .work-item {
-    margin-top: 4px;
+  .work-card:hover {
+    background: var(--surface-card);
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
   }
 
-  .work-row {
+  .work-header {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 24px;
+    gap: 16px;
+    flex-wrap: wrap;
   }
 
-  .work-item h3 {
-    font-size: clamp(19px, 1.6vw, 24px);
+  .work-title-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .work-card h3 {
+    font-size: clamp(20px, 1.8vw, 25px);
     font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.02em;
   }
 
-  .work-item .tag {
-    font-size: 13px;
-    color: var(--text-dim);
-    white-space: nowrap;
+  .arrow-icon {
+    display: inline-block;
+    color: var(--text-faint);
+    transition: color 0.18s ease, transform 0.18s ease;
   }
 
-  .work-item h5 {
+  .work-card:hover .arrow-icon {
+    color: var(--text);
+    transform: translate(3px, -3px);
+  }
+
+  .work-tagline {
     margin-top: 4px;
-    font-size: 13px;
-    font-weight: 400;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-dim);
+  }
+
+  .work-desc {
+    margin-top: 12px;
+    font-size: 15px;
+    color: var(--text-dim);
+    line-height: 1.6;
+    max-width: 72ch;
+  }
+
+  .tag-pills {
+    margin-top: 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag-pill {
+    font-size: 12px;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+  }
+
+  /* ---------- Certifications ---------- */
+
+  .cert-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+  }
+
+  .stack-pills-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .stack-pill {
+    font-size: 12.5px;
+    color: var(--text-dim);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 5px 12px;
+    border-radius: 6px;
+  }
+
+  .cert-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .cert-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+  }
+
+  .cert-card:hover {
+    background: var(--surface-card);
+    border-color: var(--border-hover);
+    transform: translateY(-3px);
+  }
+
+  .cert-preview-link {
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 11;
+    background: #07070a;
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .cert-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+    display: block;
+    transition: transform 0.25s ease, opacity 0.25s ease;
+    opacity: 0.92;
+  }
+
+  .cert-card:hover .cert-img {
+    transform: scale(1.03);
+    opacity: 1;
+  }
+
+  .cert-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(9, 9, 11, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.18s ease;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+  }
+
+  .cert-overlay span {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #fff;
+    background: rgba(0, 0, 0, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 6px 14px;
+    border-radius: 20px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .cert-card:hover .cert-overlay {
+    opacity: 1;
+  }
+
+  .cert-info {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+  }
+
+  .cert-badge-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .cert-issuer {
+    font-size: 11.5px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: #60a5fa;
+  }
+
+  .cert-date {
+    font-size: 12px;
     color: var(--text-faint);
   }
 
-  .work-item p {
-    margin-top: 8px;
-    font-size: clamp(15px, 1vw, 16.5px);
+  .cert-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.35;
+    letter-spacing: -0.01em;
+    margin-bottom: 8px;
+  }
+
+  .cert-desc {
+    font-size: 13px;
     color: var(--text-dim);
-    max-width: 60ch;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    flex-grow: 1;
+  }
+
+  .cert-meta-id {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11.5px;
+    color: var(--text-faint);
+    background: rgba(255, 255, 255, 0.03);
+    padding: 3px 8px;
+    border-radius: 4px;
+    display: inline-block;
+    margin-top: 4px;
+  }
+
+  .cert-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    margin-top: auto;
+  }
+
+  .cert-action {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: color 0.18s ease;
+  }
+
+  .cert-action:hover {
+    color: var(--accent);
   }
 
   /* ---------- Writing ---------- */
 
-  .article-item {
-    display: block;
-    padding: clamp(20px, 2.2vw, 28px) 20px;
-    margin: 0 -20px;
-    border-radius: 12px;
-    transition: background 0.2s ease;
+  .articles-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
   }
 
-  .article-item:hover,
-  .article-item:focus-visible {
+  .article-card {
     background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: clamp(22px, 2.4vw, 30px);
+    display: block;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
   }
 
-  .article-item + .article-item {
-    margin-top: 4px;
+  .article-card:hover {
+    background: var(--surface-card);
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
   }
 
-  .article-row {
+  .article-meta-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    font-size: 13px;
+    color: var(--text-dim);
+  }
+
+  .article-pill {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #a78bfa;
+    background: rgba(167, 139, 250, 0.1);
+    border: 1px solid rgba(167, 139, 250, 0.2);
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .article-title-row {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
-    gap: 24px;
+    gap: 16px;
   }
 
-  .article-item h3 {
-    font-size: clamp(19px, 1.6vw, 24px);
+  .article-card h3 {
+    font-size: clamp(20px, 1.8vw, 24px);
     font-weight: 600;
+    color: var(--text);
+    letter-spacing: -0.02em;
   }
 
-  .article-meta {
-    font-size: 13px;
+  .article-card p {
+    margin-top: 10px;
+    font-size: 15px;
     color: var(--text-dim);
-    white-space: nowrap;
+    line-height: 1.6;
+    max-width: 72ch;
   }
 
-  .article-item p {
-    margin-top: 8px;
-    font-size: clamp(15px, 1vw, 16.5px);
-    color: var(--text-dim);
-    max-width: 60ch;
+  .article-cta {
+    margin-top: 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--accent);
+    transition: gap 0.18s ease;
+  }
+
+  .article-card:hover .article-cta {
+    gap: 10px;
   }
 
   /* ---------- Contact ---------- */
 
-  .contact-grid {
+  .contact-hub {
     display: grid;
-    grid-template-columns: 1fr auto;
-    gap: 40px;
-    align-items: end;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 24px;
   }
 
-  .contact-links {
+  .contact-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    justify-content: space-between;
+    min-height: 160px;
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
   }
 
-  .contact-links a {
+  .contact-card:hover {
+    background: var(--surface-card);
+    border-color: var(--border-hover);
+    transform: translateY(-2px);
+  }
+
+  .contact-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .contact-icon-box {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text);
+  }
+
+  .contact-card h3 {
+    margin-top: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .contact-card p.val {
+    margin-top: 4px;
+    font-size: 14px;
+    color: var(--text-dim);
+    word-break: break-all;
+  }
+
+  .contact-card p.sub {
+    margin-top: 6px;
+    font-size: 12.5px;
+    color: var(--text-faint);
+  }
+
+  .contact-actions {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .contact-link-btn {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
     display: inline-flex;
     align-items: center;
-    font-size: clamp(19px, 1.9vw, 25px);
-    font-weight: 500;
-    padding: 8px 0;
-    color: var(--text);
-    border-bottom: 1px solid transparent;
-    width: fit-content;
-    transition: border-color 0.2s ease, opacity 0.2s ease;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border);
+    transition: background 0.18s ease, border-color 0.18s ease;
   }
 
-  .contact-links a:hover,
-  .contact-links a:focus-visible {
-    border-color: var(--text);
+  .contact-link-btn:hover {
+    background: var(--surface-hover);
+    border-color: var(--border-hover);
+  }
+
+  .copy-btn {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text-dim);
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  }
+
+  .copy-btn:hover {
+    color: var(--text);
+    border-color: var(--border-hover);
+    background: rgba(255, 255, 255, 0.03);
+  }
+
+  .copy-btn.copied {
+    color: var(--green);
+    border-color: rgba(16, 185, 129, 0.35);
+    background: rgba(16, 185, 129, 0.08);
+  }
+
+  /* Location info bar */
+
+  .location-bar {
+    margin-top: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  .location-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--text-dim);
+  }
+
+  .location-info strong {
+    color: var(--text);
+    font-weight: 500;
   }
 
   /* ---------- Footer ---------- */
 
   footer {
-    padding: 36px 0 56px;
-    font-size: 13px;
+    padding: 40px 0 60px;
+    font-size: 13.5px;
     color: var(--text-faint);
     display: flex;
     justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--border);
   }
 
-  /* ---------- Responsive ---------- */
+  footer a {
+    color: var(--text-dim);
+    transition: color 0.18s ease;
+  }
+
+  footer a:hover {
+    color: var(--text);
+  }
+
+  /* ---------- Responsive Breakpoints ---------- */
+
+  @media (max-width: 1024px) {
+    .cert-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+    .contact-hub {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
 
   @media (max-width: 860px) {
     .hero {
       grid-template-columns: 1fr;
-      gap: 32px;
+      gap: 36px;
     }
-
-    .about-grid {
-      grid-template-columns: 1fr;
+    .term {
+      max-width: 100%;
     }
-
-    .contact-grid {
+    .contact-hub {
       grid-template-columns: 1fr;
     }
   }
 
-  @media (max-width: 600px) {
+  @media (max-width: 640px) {
     .wrap {
       padding: 0 20px;
     }
-
     nav .inner {
       padding: 14px 20px;
     }
-
     nav ul {
-      gap: 18px;
+      gap: 16px;
     }
-
-    .work-row,
-    .article-row {
+    nav a.nav-link {
+      font-size: 13px;
+    }
+    .cert-grid {
+      grid-template-columns: 1fr;
+    }
+    .work-header,
+    .article-title-row {
       flex-direction: column;
-      gap: 2px;
+      gap: 6px;
+    }
+    .location-bar {
+      flex-direction: column;
+      align-items: flex-start;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
     .fade-in {
-      animation: none;
-      opacity: 1;
+      animation: none !important;
+      opacity: 1 !important;
     }
-
     * {
       transition: none !important;
     }
@@ -443,17 +954,22 @@
 
 <body>
 
+  <!-- Ambient texture background -->
   <div class="grain" aria-hidden="true"></div>
 
+  <!-- Navigation -->
   <nav>
     <div class="inner">
-      <span class="word">karansingh-in</span>
+      <a class="word" href="#" aria-label="Home">
+        karansingh-in
+        <span class="badge-term">ml/swe</span>
+      </a>
 
       <ul>
-        <li><a href="#about">About</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#writing">Writing</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li><a class="nav-link" href="#work">Work</a></li>
+        <li><a class="nav-link" href="#certificates">Certificates</a></li>
+        <li><a class="nav-link" href="#writing">Writing</a></li>
+        <li><a class="nav-link" href="#contact">Contact</a></li>
       </ul>
     </div>
   </nav>
@@ -464,33 +980,68 @@
 
     <header class="hero">
       <div>
-        <h1 class="fade-in" style="animation-delay: 0s">
-          Karan.
+        <div class="status-badge fade-in" style="animation-delay: 0.05s;">
+          <span class="status-dot"></span>
+          <span>Open to SWE / SDE Internships</span>
+        </div>
+
+        <h1 class="fade-in" style="animation-delay: 0.12s;">
+          Karan Singh
         </h1>
 
-        <p class="fade-in" style="animation-delay: 0.08s">
-          ML &amp; SWE, working through Java, Python, and AI/ML.
-          Looking for SWE/SDE role internships.
+        <p class="lead fade-in" style="animation-delay: 0.18s;">
+          ML &amp; Software Engineer working with Java, Python, and AI/ML systems.
+          Building reliable backend architectures, version control internals, and data-driven hazard models.
         </p>
 
-        <div class="loc fade-in" style="animation-delay: 0.16s">
-          <span></span>Mumbai, India
+        <div class="hero-meta fade-in" style="animation-delay: 0.24s;">
+          <div class="loc">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+              <circle cx="12" cy="10" r="3"/>
+            </svg>
+            <span>Mumbai, India</span>
+          </div>
+        </div>
+
+        <div class="hero-actions fade-in" style="animation-delay: 0.3s;">
+          <a class="btn btn-primary" href="#work">
+            View Projects
+          </a>
+          <a class="btn btn-secondary" href="#contact">
+            Get in Touch
+          </a>
+          <a class="btn btn-secondary" href="https://github.com/karansingh-in" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+              <path d="M9 18c-4.51 2-5-2-7-2"/>
+            </svg>
+            GitHub
+          </a>
         </div>
       </div>
 
-      <div class="term fade-in" style="animation-delay: 0.26s">
-        <div class="bar">~/Karan</div>
+      <div class="term fade-in" style="animation-delay: 0.36s;">
+        <div class="bar">
+          <div class="term-dots">
+            <span class="term-dot dot-red"></span>
+            <span class="term-dot dot-yellow"></span>
+            <span class="term-dot dot-green"></span>
+          </div>
+          <span class="bar-title">~/karansingh-in</span>
+          <span style="width: 42px;"></span>
+        </div>
 
-        <pre><span class="p">$</span> ls projects/
-<span class="o">ngit/   IFMS/
-mine-rescue-system/</span>
+        <pre><span class="p">$</span> <span class="cmd">ls projects/</span>
+<span class="hl">ngit/</span>   <span class="hl">IFMS/</span>   <span class="hl">mine-rescue-system/</span>
 
-<span class="p">$</span> cat status.txt
-<span class="o">lang    </span> Python, Java, HTML5, CSS, Vanilla JS, SQL.
-<span class="o">technologies &amp; frameworks  </span> Pytorch, Tensorflow, Flask, Numpy, Pandas, Seaborn, Streamlit, FastAPI, Selenium, Docker, Bootstrap, git, RBAC Design, REST APIs, MySQL, PostgreSQL, SQLite, MongoDB.
-<span class="o">target  </span> AI/ML
-<span class="o">focus   </span> ML, backend, systems
-<span class="o">now     </span> working on ngit and SIH</pre>
+<span class="p">$</span> <span class="cmd">cat status.txt</span>
+<span class="k">target   </span> <span class="tag-green">SWE / SDE Role Internships</span>
+<span class="k">focus    </span> ML, backend engineering, systems
+<span class="k">lang     </span> Python, Java, SQL, HTML5, CSS, Vanilla JS
+<span class="k">stack    </span> PyTorch, TensorFlow, Flask, FastAPI, NumPy,
+          Pandas, Docker, REST APIs, PostgreSQL, MySQL
+<span class="k">now      </span> building ngit (git in Java) &amp; SIH project</pre>
       </div>
     </header>
 
@@ -498,115 +1049,350 @@ mine-rescue-system/</span>
     <!-- ---------- Selected Work ---------- -->
 
     <section class="work" id="work">
-      <h2>Selected work</h2>
+      <div class="section-header">
+        <div class="section-tag">Featured Projects</div>
+        <h2 class="section-title">Selected Work</h2>
+        <p class="section-desc">
+          Core engineering projects focused on systems internals, secure workflows, and applied machine learning.
+        </p>
+      </div>
 
-      <a class="work-item" href="https://www.github.com/karansingh-in/ngit">
-        <div class="work-row">
-          <h3>ngit</h3>
-          <span class="tag">Java, Java NIO, SHA-256</span>
+      <div class="work-list">
+
+        <!-- ngit -->
+        <a class="work-card" href="https://www.github.com/karansingh-in/ngit" target="_blank" rel="noopener">
+          <div class="work-header">
+            <div class="work-title-group">
+              <h3>ngit</h3>
+              <span class="arrow-icon">↗</span>
+            </div>
+            <span class="tag-pill">Systems &amp; Version Control</span>
+          </div>
+
+          <div class="work-tagline">Re-implemented Git internals from scratch in Java</div>
+
+          <p class="work-desc">
+            A version control system written entirely from scratch using Java NIO. Replicates Git's plumbing and porcelain:
+            SHA-256 object storage (blobs, trees, commits), index staging area, branch references, working tree status diffs,
+            and complete repository lifecycle management.
+          </p>
+
+          <div class="tag-pills">
+            <span class="tag-pill">Java</span>
+            <span class="tag-pill">Java NIO</span>
+            <span class="tag-pill">SHA-256</span>
+            <span class="tag-pill">Data Structures</span>
+            <span class="tag-pill">File Systems</span>
+          </div>
+        </a>
+
+        <!-- IFMS -->
+        <a class="work-card" href="https://www.github.com/karansingh-in/ifms" target="_blank" rel="noopener">
+          <div class="work-header">
+            <div class="work-title-group">
+              <h3>IFMS</h3>
+              <span class="arrow-icon">↗</span>
+            </div>
+            <span class="tag-pill">Enterprise Software</span>
+          </div>
+
+          <div class="work-tagline">Integrated Financial Management System with Maker-Checker Architecture</div>
+
+          <p class="work-desc">
+            An enterprise financial management platform featuring strict role-based access control (RBAC), multi-tier
+            maker-checker approval workflows, comprehensive audit trail logging, and database-backed transactional state consistency.
+          </p>
+
+          <div class="tag-pills">
+            <span class="tag-pill">Python</span>
+            <span class="tag-pill">PyQt5</span>
+            <span class="tag-pill">SQL</span>
+            <span class="tag-pill">RBAC</span>
+            <span class="tag-pill">Audit Trails</span>
+          </div>
+        </a>
+
+        <!-- Mine Rescue System -->
+        <a class="work-card" href="https://www.github.com/karansingh-in/mine-rescue-system" target="_blank" rel="noopener">
+          <div class="work-header">
+            <div class="work-title-group">
+              <h3>Mine Rescue System</h3>
+              <span class="arrow-icon">↗</span>
+            </div>
+            <span class="tag-pill">ML &amp; IoT Telemetry</span>
+          </div>
+
+          <div class="work-tagline">Real-time sensor telemetry anomaly detection &amp; early hazard prediction</div>
+
+          <p class="work-desc">
+            An underground mine-safety telemetry platform that processes environmental sensor feeds in real-time. Employs
+            XGBoost, Isolation Forest, Z-score statistics, and time-to-collision (TTC) calculations for early anomaly warning
+            and emergency response coordination.
+          </p>
+
+          <div class="tag-pills">
+            <span class="tag-pill">Python</span>
+            <span class="tag-pill">XGBoost</span>
+            <span class="tag-pill">Isolation Forest</span>
+            <span class="tag-pill">PostgreSQL</span>
+            <span class="tag-pill">Flask</span>
+            <span class="tag-pill">Telemetry</span>
+          </div>
+        </a>
+
+      </div>
+    </section>
+
+
+    <!-- ---------- Certifications ---------- -->
+
+    <section class="certificates" id="certificates">
+      <!-- Hidden anchor alias for backwards-compatibility -->
+      <div id="about" style="position: relative; top: -80px;"></div>
+
+      <div class="section-header">
+        <div class="section-tag">Credentials &amp; Specializations</div>
+        <h2 class="section-title">Certifications</h2>
+        <p class="section-desc">
+          Formal credentials in Machine Learning, Generative AI, and Cloud Infrastructure from Stanford Online, DeepLearning.AI, and Oracle.
+        </p>
+
+        <div class="stack-pills-bar">
+          <span class="stack-pill">Machine Learning</span>
+          <span class="stack-pill">Deep Learning</span>
+          <span class="stack-pill">GenAI</span>
+          <span class="stack-pill">Python</span>
+          <span class="stack-pill">Data Science</span>
+          <span class="stack-pill">OCI Cloud</span>
+          <span class="stack-pill">Algorithms</span>
+        </div>
+      </div>
+
+      <div class="cert-grid">
+
+        <!-- 1. Stanford ML Specialization -->
+        <div class="cert-card">
+          <a class="cert-preview-link" href="assets/STANFORD_ML_SPECIALIZATION.pdf" target="_blank" rel="noopener" title="Open Stanford ML Specialization Certificate PDF">
+            <img class="cert-img" src="assets/STANFORD_ML_SPECIALIZATION.webp" alt="Stanford &amp; DeepLearning.AI Machine Learning Specialization Certificate" loading="lazy">
+            <div class="cert-overlay">
+              <span>View PDF ↗</span>
+            </div>
+          </a>
+
+          <div class="cert-info">
+            <div class="cert-badge-row">
+              <span class="cert-issuer">Stanford &amp; DeepLearning.AI</span>
+              <span class="cert-date">Mar 2026</span>
+            </div>
+
+            <h3 class="cert-title">Machine Learning Specialization</h3>
+            <p class="cert-desc">
+              Comprehensive 3-course specialization covering Supervised Learning (Regression &amp; Classification),
+              Advanced Learning Algorithms, and Unsupervised Learning &amp; Recommender Systems. Instructed by Andrew Ng.
+            </p>
+
+            <div class="cert-footer">
+              <span class="cert-meta-id">3-Course Series</span>
+              <a class="cert-action" href="assets/STANFORD_ML_SPECIALIZATION.pdf" target="_blank" rel="noopener">
+                View Certificate ↗
+              </a>
+            </div>
+          </div>
         </div>
 
-        <h5>- re-implemented git internals in java.</h5>
+        <!-- 2. OCI GenAI Professional -->
+        <div class="cert-card">
+          <a class="cert-preview-link" href="assets/OCI_GENAI_PROFESSIONAL.pdf" target="_blank" rel="noopener" title="Open Oracle GenAI Professional Certificate PDF">
+            <img class="cert-img" src="assets/OCI_GENAI_PROFESSIONAL.webp" alt="Oracle OCI 2025 Certified Generative AI Professional Certificate" loading="lazy">
+            <div class="cert-overlay">
+              <span>View PDF ↗</span>
+            </div>
+          </a>
 
-        <p>
-          A Git-like version control system written from scratch.
-          SHA-256 objects, staging, commits, branches, trees, and the rest
-          of the plumbing.
-        </p>
-      </a>
+          <div class="cert-info">
+            <div class="cert-badge-row">
+              <span class="cert-issuer">Oracle OCI</span>
+              <span class="cert-date">Nov 2025</span>
+            </div>
 
-      <a class="work-item" href="https://www.github.com/karansingh-in/ifms">
-        <div class="work-row">
-          <h3>IFMS</h3>
-          <span class="tag">Python, PyQt5, SQL</span>
+            <h3 class="cert-title">OCI 2025 Generative AI Certified Professional</h3>
+            <p class="cert-desc">
+              Professional-level certification covering Large Language Models (LLMs), prompt engineering, fine-tuning,
+              RAG architectures, embeddings, and deployment on OCI AI Infrastructure.
+            </p>
+
+            <div class="cert-footer">
+              <span class="cert-meta-id">ID: 323394331OCI25GAIOCP</span>
+              <a class="cert-action" href="assets/OCI_GENAI_PROFESSIONAL.pdf" target="_blank" rel="noopener">
+                View Certificate ↗
+              </a>
+            </div>
+          </div>
         </div>
 
-        <h5>- Enterprise level Integrated Financial Management System.</h5>
+        <!-- 3. OCI AI Foundations Associate -->
+        <div class="cert-card">
+          <a class="cert-preview-link" href="assets/OCI_AI_FOUNDATIONS.pdf" target="_blank" rel="noopener" title="Open Oracle AI Foundations Certificate PDF">
+            <img class="cert-img" src="assets/OCI_AI_FOUNDATIONS.webp" alt="Oracle OCI 2025 Certified AI Foundations Associate Certificate" loading="lazy">
+            <div class="cert-overlay">
+              <span>View PDF ↗</span>
+            </div>
+          </a>
 
-        <p>
-          A financial workflow system with maker-checker approval,
-          audit logging, and database-backed state management.
-        </p>
-      </a>
+          <div class="cert-info">
+            <div class="cert-badge-row">
+              <span class="cert-issuer">Oracle OCI</span>
+              <span class="cert-date">Oct 2025</span>
+            </div>
 
-      <a class="work-item" href="https://www.github.com/karansingh-in/mine-rescue-system">
-        <div class="work-row">
-          <h3>Mine Rescue system</h3>
-          <span class="tag">Python, PostgreSQL, Flask, XGBoost, Isolation Forest, Z-score, TTC</span>
+            <h3 class="cert-title">OCI 2025 AI Foundations Associate</h3>
+            <p class="cert-desc">
+              Foundational certification verifying fundamentals of Artificial Intelligence, Machine Learning, Deep Learning,
+              Computer Vision, and Natural Language Processing.
+            </p>
+
+            <div class="cert-footer">
+              <span class="cert-meta-id">ID: 323394331OCI25AICFA</span>
+              <a class="cert-action" href="assets/OCI_AI_FOUNDATIONS.pdf" target="_blank" rel="noopener">
+                View Certificate ↗
+              </a>
+            </div>
+          </div>
         </div>
 
-        <h5>- Used ML for anomaly detection and early hazard prediction.</h5>
+        <!-- 4. Advanced Learning Algorithms -->
+        <div class="cert-card">
+          <a class="cert-preview-link" href="assets/STANFORD_ADVANCED_LEARNING_ALGO.pdf" target="_blank" rel="noopener" title="Open Advanced Learning Algorithms Certificate PDF">
+            <img class="cert-img" src="assets/STANFORD_ADVANCED_LEARNING_ALGO.webp" alt="Stanford Advanced Learning Algorithms Certificate" loading="lazy">
+            <div class="cert-overlay">
+              <span>View PDF ↗</span>
+            </div>
+          </a>
 
-        <p>
-          A mine-monitoring and rescue system built around a sensor network,
-          telemetry, and a live dashboard.
-        </p>
-      </a>
+          <div class="cert-info">
+            <div class="cert-badge-row">
+              <span class="cert-issuer">Stanford &amp; DeepLearning.AI</span>
+              <span class="cert-date">Mar 2026</span>
+            </div>
+
+            <h3 class="cert-title">Advanced Learning Algorithms</h3>
+            <p class="cert-desc">
+              Deep dive into multi-layer neural networks, backpropagation, activation functions, decision trees, random forests,
+              and gradient boosting algorithms with practical implementations.
+            </p>
+
+            <div class="cert-footer">
+              <span class="cert-meta-id">Coursera: LJ8SMHZCZIGV</span>
+              <a class="cert-action" href="assets/STANFORD_ADVANCED_LEARNING_ALGO.pdf" target="_blank" rel="noopener">
+                View Certificate ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5. Unsupervised Learning & Recommenders -->
+        <div class="cert-card">
+          <a class="cert-preview-link" href="assets/STANFORD_UNSUPERVISED.pdf" target="_blank" rel="noopener" title="Open Unsupervised Learning Certificate PDF">
+            <img class="cert-img" src="assets/STANFORD_UNSUPERVISED.webp" alt="Stanford Unsupervised Learning &amp; Recommenders Certificate" loading="lazy">
+            <div class="cert-overlay">
+              <span>View PDF ↗</span>
+            </div>
+          </a>
+
+          <div class="cert-info">
+            <div class="cert-badge-row">
+              <span class="cert-issuer">Stanford &amp; DeepLearning.AI</span>
+              <span class="cert-date">Mar 2026</span>
+            </div>
+
+            <h3 class="cert-title">Unsupervised Learning &amp; Recommenders</h3>
+            <p class="cert-desc">
+              Clustering (K-means), anomaly detection with Gaussian distributions, collaborative filtering, content-based
+              filtering recommender systems, and reinforcement learning principles.
+            </p>
+
+            <div class="cert-footer">
+              <span class="cert-meta-id">Coursera: 9791DTGHZ0OW</span>
+              <a class="cert-action" href="assets/STANFORD_UNSUPERVISED.pdf" target="_blank" rel="noopener">
+                View Certificate ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6. HackerRank Python -->
+        <div class="cert-card">
+          <a class="cert-preview-link" href="assets/HACKERRANK_PYTHON_BASICS.pdf" target="_blank" rel="noopener" title="Open HackerRank Python Certificate PDF">
+            <img class="cert-img" src="assets/HACKERRANK_PYTHON_BASICS.webp" alt="HackerRank Python Basics Certificate" loading="lazy">
+            <div class="cert-overlay">
+              <span>View PDF ↗</span>
+            </div>
+          </a>
+
+          <div class="cert-info">
+            <div class="cert-badge-row">
+              <span class="cert-issuer">HackerRank</span>
+              <span class="cert-date">Verified Skill</span>
+            </div>
+
+            <h3 class="cert-title">Python (Basic) Certification</h3>
+            <p class="cert-desc">
+              Technical assessment evaluating core Python proficiency: data types, data structures, control flow, functions,
+              closures, and idiomatic object-oriented programming.
+            </p>
+
+            <div class="cert-footer">
+              <span class="cert-meta-id">HackerRank Verified</span>
+              <a class="cert-action" href="assets/HACKERRANK_PYTHON_BASICS.pdf" target="_blank" rel="noopener">
+                View Certificate ↗
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
     </section>
 
 
     <!-- ---------- Writing ---------- -->
 
     <section class="writing" id="writing">
-      <h2>Writing &amp; other work</h2>
-
-      <a class="article-item" href="articles/wsl2.html">
-        <div class="article-row">
-          <h3>WSL2 Won't Start? Here's What Fixed It</h3>
-          <span class="article-meta">Sep 2026 · Linux / Windows</span>
-        </div>
-
-        <p>
-          A short, practical fix for a WSL2 startup issue.
+      <div class="section-header">
+        <div class="section-tag">Articles &amp; Writeups</div>
+        <h2 class="section-title">Technical Writing</h2>
+        <p class="section-desc">
+          Documented troubleshooting sequences, system design notes, and practical walkthroughs.
         </p>
-      </a>
+      </div>
 
-      <!-- Add future articles here.
+      <div class="articles-grid">
 
-      <a class="article-item" href="articles/ngit.html">
-        <div class="article-row">
-          <h3>Building ngit — Git from Scratch in Java</h3>
-          <span class="article-meta">Sep 2026 · Java / Systems</span>
-        </div>
+        <a class="article-card" href="articles/wsl2.html">
+          <div class="article-meta-row">
+            <span class="article-pill">Troubleshooting</span>
+            <span>September 2026</span>
+            <span>·</span>
+            <span>Linux / Windows</span>
+            <span>·</span>
+            <span>5 min read</span>
+          </div>
 
-        <p>
-          What I learned building a Git-like version control system from scratch.
-        </p>
-      </a>
-
-      -->
-    </section>
-
-
-    <!-- ---------- Certifications ---------- -->
-
-    <section class="about" id="about">
-      <h2>Certifications</h2>
-
-      <div class="about-grid">
-        <div>
-          <p>
-            ~ Machine Learning Specialization @ Stanford University /
-            DeepLearning.AI (Andrew Ng), all 3 courses.
-          </p>
+          <div class="article-title-row">
+            <h3>WSL2 Won’t Enable Virtual Machine Platform on Windows 11? This Fixed It</h3>
+            <span class="arrow-icon">→</span>
+          </div>
 
           <p>
-            ~ Generative AI Professional @ Oracle OCI.
+            A battle-tested recovery procedure when Virtual Machine Platform refuses to enable or gets permanently stuck
+            at 14.9% / 37.8% during installation. Covers the exact cleanup sequence, DISM reset, Hyper-V feature toggling,
+            and kernel repair that restored full WSL2 functionality.
           </p>
 
-          <p>
-            ~ AI Foundations Associate @ Oracle OCI.
-          </p>
-        </div>
+          <div class="article-cta">
+            Read full article <span>→</span>
+          </div>
+        </a>
 
-        <div class="stack">
-          <span>Python</span>
-          <span>Flask</span>
-          <span>Machine Learning</span>
-          <span>Data Science</span>
-          <span>Encryption</span>
-          <span>GenAI</span>
-        </div>
       </div>
     </section>
 
@@ -614,23 +1400,114 @@ mine-rescue-system/</span>
     <!-- ---------- Contact ---------- -->
 
     <section class="contact" id="contact">
-      <h2>Contact</h2>
+      <div class="section-header">
+        <div class="section-tag">Get In Touch</div>
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="section-desc">
+          I'm actively seeking SWE / SDE role internships and full-time opportunities.
+          Whether you want to discuss systems engineering, AI/ML, or open-source projects, my inbox is always open.
+        </p>
+      </div>
 
-      <div class="contact-grid">
-        <div class="contact-links">
-          <a href="mailto:karannsinggh.work@gmail.com">Email</a>
+      <div class="contact-hub">
 
-          <a href="https://github.com/karansingh-in"
-             target="_blank"
-             rel="noopener">
-            GitHub
-          </a>
+        <!-- Email Card -->
+        <div class="contact-card">
+          <div class="contact-card-top">
+            <div class="contact-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+            </div>
+            <button class="copy-btn" id="copyEmailBtn" onclick="copyEmail(event)" title="Copy email to clipboard">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+              </svg>
+              <span id="copyText">Copy</span>
+            </button>
+          </div>
 
-          <a href="https://linkedin.com/in/karansinggh"
-             target="_blank"
-             rel="noopener">
-            LinkedIn
-          </a>
+          <div>
+            <h3>Email</h3>
+            <p class="val">karannsinggh.work@gmail.com</p>
+            <p class="sub">Direct inquiries &amp; opportunities</p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="contact-link-btn" href="mailto:karannsinggh.work@gmail.com">
+              Compose Email ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- GitHub Card -->
+        <div class="contact-card">
+          <div class="contact-card-top">
+            <div class="contact-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/>
+                <path d="M9 18c-4.51 2-5-2-7-2"/>
+              </svg>
+            </div>
+          </div>
+
+          <div>
+            <h3>GitHub</h3>
+            <p class="val">github.com/karansingh-in</p>
+            <p class="sub">Open-source code, ngit &amp; repositories</p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="contact-link-btn" href="https://github.com/karansingh-in" target="_blank" rel="noopener">
+              View Profile ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- LinkedIn Card -->
+        <div class="contact-card">
+          <div class="contact-card-top">
+            <div class="contact-icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/>
+                <rect width="4" height="12" x="2" y="9"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </div>
+          </div>
+
+          <div>
+            <h3>LinkedIn</h3>
+            <p class="val">linkedin.com/in/karansinggh</p>
+            <p class="sub">Professional network &amp; background</p>
+          </div>
+
+          <div class="contact-actions">
+            <a class="contact-link-btn" href="https://linkedin.com/in/karansinggh" target="_blank" rel="noopener">
+              Connect ↗
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Location & Work Preference Banner -->
+      <div class="location-bar">
+        <div class="location-info">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10"/>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/>
+            <path d="M2 12h20"/>
+          </svg>
+          <span><strong>Location:</strong> Mumbai, India (UTC+5:30)</span>
+          <span>·</span>
+          <span><strong>Availability:</strong> Open to In-Person, Hybrid &amp; Remote roles</span>
+        </div>
+
+        <div style="font-size: 13px; color: var(--text-faint);">
+          Status: Available for SDE / SWE Internships
         </div>
       </div>
     </section>
@@ -639,11 +1516,55 @@ mine-rescue-system/</span>
     <!-- ---------- Footer ---------- -->
 
     <footer>
-      <span>&copy; 2026 Karan.</span>
-      <span>Mumbai, India</span>
+      <span>&copy; 2026 Karan Singh. Built with HTML &amp; CSS.</span>
+      <div style="display: flex; gap: 16px;">
+        <a href="#work">Work</a>
+        <a href="#certificates">Certificates</a>
+        <a href="#writing">Writing</a>
+        <a href="#contact">Contact</a>
+      </div>
     </footer>
 
   </div>
+
+  <script>
+    function copyEmail(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      const email = 'karannsinggh.work@gmail.com';
+      const btn = document.getElementById('copyEmailBtn');
+      const textSpan = document.getElementById('copyText');
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(showCopied, fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+
+      function fallbackCopy() {
+        const textarea = document.createElement('textarea');
+        textarea.value = email;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showCopied();
+        } catch (err) {}
+        document.body.removeChild(textarea);
+      }
+
+      function showCopied() {
+        if (!btn) return;
+        btn.classList.add('copied');
+        textSpan.textContent = 'Copied!';
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          textSpan.textContent = 'Copy';
+        }, 1800);
+      }
+    }
+  </script>
 
 </body>
 </html>
