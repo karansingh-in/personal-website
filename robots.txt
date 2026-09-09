@@ -11,4 +11,4 @@ Allow: /
 # Disallow nothing
 Disallow:
 
-Sitemap: https://karansingh-in.github.io/personal-website/sitemap.xml
+Sitemap: https://karansingh-in.vercel.app/sitemap.xml
